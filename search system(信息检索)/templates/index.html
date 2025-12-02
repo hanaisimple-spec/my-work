@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>文档搜索引擎</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>文档搜索引擎</h1>
+        <form action="/" method="post">
+            <label for="query">搜索关键词：</label>
+            <input type="text" id="query" name="query" placeholder="请输入关键词" required>
+
+            <label for="field">搜索字段：</label>
+            <select id="field" name="field">
+                <option value="title">标题</option>
+                <option value="authors">作者</option>
+                <option value="date">日期</option>
+                <option value="affiliation">机构</option>
+                <option value="address">地址</option>
+                <option value="fulltext">全文</option>
+            </select>
+
+            <button type="submit">搜索</button>
+        </form>
+    </div>
+</body>
+</html>

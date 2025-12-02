@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>搜索结果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>搜索结果</h1>
+        <p>查询关键词：{{ query }}</p>
+        <p>共找到 {{ total_results }} 条结果，当前为第 {{ page }} 页，共 {{ total_pages }} 页</p>
+
+        <div class="results">
+        {% for result in results %}
+            <div class="result-item">
+                <h3>标题: {{ result.title }}</h3>
+                <p><strong>作者:</strong> {{ result.authors }}</p>
+                <p><strong>日期:</strong> {{ result.date }}</p>
+                <p><strong>机构:</strong> {{ result.affiliation }}</p>
+                <p><strong>地址:</strong> {{ result.address }}</p>
+                <p><strong>路径:</strong> <a href="{{ url_for('pdf_files', filename=result.relative_path) }}" target="_blank">{{ result.path }}</a></p>
+                <p><strong>内容高亮:</strong> <span class="highlight">{{ result.highlight | safe }}</span></p>
+                <p><strong>相关性分数:</strong> {{ result.score }}</p>
+            </div>
+        {% endfor %}
+        </div>
+
+        <!-- 分页导航 -->
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="{{ url_for('search', query=query, page=page - 1) }}">上一页</a>
+            {% endif %}
+            <span>第 {{ page }} 页，共 {{ total_pages }} 页</span>
+            {% if page < total_pages %}
+                <a href="{{ url_for('search', query=query, page=page + 1) }}">下一页</a>
+            {% endif %}
+        </div>
+
+        <a href="/">返回搜索</a>
+    </div>
+</body>
+</html>
